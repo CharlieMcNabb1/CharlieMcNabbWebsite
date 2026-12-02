@@ -1,24 +1,24 @@
 ---
 name: Charlie McNabb
-description: Black and white on a near-black studio ground, a CSS laptop that opens and zooms into the project stage on that same ground, and a pink to purple shimmer that sweeps through text once and settles.
+description: Black and white on a night-blue ground, a CSS laptop that opens and zooms into the project stage on that same ground, and a sky to deep blue shimmer that sweeps through text once and settles.
 colors:
   white: "#ffffff"
   black: "#000000"
-  ink: "#171717"
-  ink-2: "#575757"
-  ink-dim: "#8c8c8c"
-  rule: "rgba(0, 0, 0, 0.12)"
-  mist: "#f5f5f5"
-  paper: "#f5f5f5"
-  paper-2: "#b0b0b8"
-  paper-3: "#96969f"
-  rule-dark: "rgba(255, 255, 255, 0.1)"
-  surface-dark: "#18181c"
-  ground: "#121215"
+  ink: "#121620"
+  ink-2: "#4f5666"
+  ink-dim: "#8b92a1"
+  rule: "rgba(14, 17, 23, 0.12)"
+  mist: "#f1f4fa"
+  paper: "#f6f8ff"
+  paper-2: "#aeb5c4"
+  paper-3: "#939bac"
+  rule-dark: "rgba(246, 248, 255, 0.1)"
+  surface-dark: "#161a23"
+  ground: "#0e1117"
   fill-dark: "rgba(255, 255, 255, 0.06)"
   shell: "#1d1d1f"
-  pink: "#ff6fa8"
-  purple: "#a06bff"
+  sky: "#38bdf8"
+  deep: "#1e3fd8"
   steady: "#34d27a"
 typography:
   display:
@@ -117,7 +117,7 @@ components:
     padding: "0 20px"
     height: "44px"
   button-solid-hover:
-    backgroundColor: "#323232"
+    backgroundColor: "#252a36"
     textColor: "{colors.white}"
   button-solid-on-dark:
     backgroundColor: "{colors.paper}"
@@ -127,7 +127,7 @@ components:
     padding: "0 20px"
     height: "44px"
   button-solid-on-dark-hover:
-    backgroundColor: "#d4d4d4"
+    backgroundColor: "#d6dcea"
     textColor: "{colors.black}"
   button-in-demo:
     backgroundColor: "{colors.paper}"
@@ -199,7 +199,7 @@ components:
     rounded: "{rounded.dot}"
     size: "8px"
   demo-figure:
-    textColor: "{colors.pink}"
+    textColor: "{colors.sky}"
     typography: "{typography.figure}"
 ---
 
@@ -209,16 +209,16 @@ components:
 
 **Creative North Star: "Open the Laptop, Operate the Work"**
 
-The page is black and white. A nav band on Ground (`#121215`, the near-black of a React Bits Center Stage studio) leads into a Ground hero where a laptop, built entirely in CSS 3D, sits closed under the headline. Scrolling opens its lid, its display lights white and throws its light across the keys, and the view then zooms into that display until it fills the screen and goes dark. The dark lands on the project stage, where each project's demo arrives tilted in space and then turns toward its text. After the stage come a white About statement, a pale grey links panel and a black footer.
+The page is black and white. A nav band on Ground (`#0e1117`, the night blue-black under the hero's ASCII horizon) leads into a Ground hero where a laptop, built entirely in CSS 3D, sits closed under the headline. Scrolling opens its lid, its display lights white and throws its light across the keys, and the view then zooms into that display until it fills the screen and goes dark. The dark lands on the project stage, where each project's demo arrives tilted in space and then turns toward its text. After the stage come a white About statement, a pale grey links panel and a black footer.
 
 The projects are shown as instruments, not screenshots. Each demo is a dark panel that behaves like a small piece of the real app: tick rows to change a total, pick a refresh rate, drag control rods and watch a controller step them back. They stay fully operable while tilted. Every demo is captioned as an illustration with sample values.
 
-Colour is held back to one moment. Text arrives as a pink and purple sweep the first time it appears and then settles to its own black, white or grey. Pink and purple otherwise appear only in the laptop's display glow and on each demo's key figure.
+Colour is held back to one moment. Text arrives as a sky and deep blue sweep the first time it appears and then settles to its own black, white or grey. Sky and deep blue otherwise appear only in the laptop's display glow and on each demo's key figure.
 
 The user first asked for the 3D to be generated with Higgsfield. The account could not run generations, so the laptop and the demo depth are built in CSS. This is a record of how the build was made, not a rule.
 
 **Key Characteristics:**
-- Black and white for nearly everything; pink and purple only in the shimmer, the display glow and the demo figures
+- Black and white for nearly everything; sky and deep blue only in the shimmer, the display glow and the demo figures
 - A CSS 3D space black laptop in matte anodised aluminium (lid, deck, keycaps, trackpad, rounded side edges, front lip), with no logo or branding anywhere, sitting on a faintly lit surface. It opens and zooms into its display over a 320svh pinned hero
 - Behind the hero, React Bits' Gradient ASCII ("atmosphere" preset: `#1e3fd8` `#f6f8ff` `#a5d8ff` `#38bdf8`, horizon shape, 18px cells in Fragment Mono): a blue horizon glow drawn in ASCII that scrambles under the cursor. `ascii.js` is the component's WebGL code without its React wrapper. A soft radial patch of Ground (0.8 to 0.45 alpha) sits behind the headline so white text stays readable on the glow
 - A pinned project stage where each demo arrives centred and tilted, then slides left and turns toward its text
@@ -229,18 +229,18 @@ The user first asked for the 3D to be generated with Higgsfield. The account cou
 
 ## Colors
 
-Neutral greys on white and on Ground, one laptop shell grey, a two-colour shimmer, and one small signal.
+Neutrals tinted toward the horizon's blue, on white and on Ground, one laptop shell grey, a two-colour shimmer, and one small signal.
 
 ### Primary
-- **Shimmer Pink** (pink) and **Shimmer Purple** (purple): the moving band in the text shimmer, the 115deg gradient on the laptop display while it is open, and (pink alone) the key figure in each demo. Pink is also the text selection background, with black text.
+- **Shimmer Sky** (sky) and **Shimmer Deep** (deep): the moving band in the text shimmer, the 115deg gradient on the laptop display while it is open, and (sky alone) the key figure in each demo. Sky is also the text selection background, with black text.
 
 ### Tertiary
 - **Steady Green** (steady): the 8px status dot on each ticked cleaner row and beside the ScreenLink connection state. An unticked row turns its dot Paper 3.
 
 ### Neutral
 - **White** (white): the page under About, the statement panel.
-- **Ground** (ground): `#121215`, the base of the React Bits Center Stage studio background. The nav band, the hero and stage (one continuous dark run), the footer, and the solid button on light surfaces. The laptop keeps its own colours on it.
-- **Black** (black): the laptop display, its contact shadow, and text on Paper (the solid button on Ground, the selected segment) and on the pink text selection.
+- **Ground** (ground): `#0e1117`, the night under the hero's ASCII horizon, tinted toward its deep blue. The nav band, the hero and stage (one continuous dark run), the footer, and the solid button on light surfaces. The laptop keeps its own colours on it.
+- **Black** (black): the laptop display, its contact shadow, and text on Paper (the solid button on Ground, the selected segment) and on the sky text selection.
 - **Ink** (ink): text on white and Mist, and the lit words of the statement.
 - **Ink 2** (ink-2): the paragraph on the Mist panel.
 - **Ink Dim** (ink-dim): statement words not yet lit.
@@ -250,12 +250,12 @@ Neutral greys on white and on Ground, one laptop shell grey, a two-colour shimme
 - **Paper 2** (paper-2): secondary text on Ground: the hero lede, bullet points, unselected segments, footer links, nav link hover.
 - **Paper 3** (paper-3): quiet text on Ground: stack lines, labels, captions, demo head bands, inactive tabs, unticked rows.
 - **Rule Dark** (rule-dark): every hairline on Ground and the outline button there.
-- **Surface Dark** (surface-dark): the demo panel body, one step up from Ground; it is the studio's second colour (`#18181c`).
+- **Surface Dark** (surface-dark): the demo panel body, one step up from Ground; tinted the same way.
 - **Fill Dark** (fill-dark): rows, the segment track and the meter track. Row hover raises it to white at 0.1 alpha.
 - **Shell** (shell): the laptop's lid and deck, in near-black neutral greys from `#4b4a4e` (where the lid's far end catches light) down to `#141416`, under a fine white grain.
 
 ### Named Rules
-**The Shimmer Colour Rule.** Pink and purple appear only in the text shimmer, the laptop display glow and the demo key figures (plus text selection). They are never a button, link, border, heading fill or hover colour.
+**The Shimmer Colour Rule.** Sky and deep blue appear only in the text shimmer, the laptop display glow and the demo key figures (plus text selection). They are never a button, link, border, heading fill or hover colour.
 
 **The Green Dot Rule.** Steady Green is only ever an 8px dot that reports a state.
 
@@ -280,7 +280,7 @@ Neutral greys on white and on Ground, one laptop shell grey, a two-colour shimme
 - **Detail**: the stack line and text inside demos.
 - **Label**: labels, demo head bands and captions. Never uppercase, never tracked out.
 - **Value**: numbers, sizes and addresses in demos, tabular numerals.
-- **Figure**: each demo's key figure in pink, 24px under 420px.
+- **Figure**: each demo's key figure in sky blue, 24px under 420px.
 
 h1 and h2 share weight 300, negative tracking and balanced wrapping. Paragraphs and list items use pretty wrapping.
 
@@ -294,7 +294,7 @@ h1 and h2 share weight 300, negative tracking and balanced wrapping. Paragraphs 
 The page reads top to bottom: nav band, hero, stage, About, footer.
 
 - **Wrap:** content capped at 1408px with 24px gutters (nav, stage, About, footer).
-- **Nav band:** 72px tall on Ground (64px under 720px), extended edge to edge with a spread box-shadow and clip-path. Wordmark, section links (hidden under 720px), then LinkedIn and a solid GitHub button. It scrolls away.
+- **Nav:** a React Bits GlassSurface pill floating 16px from the top of the hero, `min(1360px, 100% - 32px)` wide, 60px tall with a 30px radius (56px and 28px under 720px). The ASCII glow behind it bends through its edges (an SVG backdrop filter in Chromium; Safari and Firefox get the component's frosted fallback). Wordmark, section links (hidden under 720px), then LinkedIn and a solid GitHub button rounded to 22px so it sits concentric. It scrolls away with the page.
 - **Hero:** with motion and JavaScript, 320svh tall with a 100svh sticky frame (vh where svh is unsupported). svh, the viewport with the mobile browser bars showing, keeps the frame fully visible and steady as the bars hide; site.js measures progress against the frame's own height, not `innerHeight`, for the same reason. Over the first half of its scroll the lid opens (eased with a cubic out); over the second half the laptop scales about the display's centre until the display covers the viewport by 10% and squares up to the camera. The headline overlays the scene and fades out over the first 12%. At rest (no motion or no JavaScript) the hero is one screen tall with the headline above an open laptop.
 - **Laptop size:** `min(84vw, 80svh, 880px)` wide (80vh without svh support), lid aspect 1.545, with room below for the deck.
 - **Stage:** below the pin breakpoint the three projects stack with 96px padding (72px under 720px), hairlines between them and the demo 48px under the text.
@@ -333,7 +333,7 @@ Lines are 1px solid hairlines: Rule on light, Rule Dark on Ground. Bullets are 8
 ### Buttons
 - **Shape:** 8px corners, 44px tall, 20px side padding, 15px medium text, optional 16px trailing arrow icon with an 8px gap.
 - **Outline:** no fill, inherited text colour. Border is Rule on light surfaces and Rule Dark on Ground; hover brings it to the text colour.
-- **Solid:** Ground with white text on light surfaces (hover `#323232`); Paper with black text on Ground (hover `#d4d4d4`). One solid button per group at most.
+- **Solid:** Ground with white text on light surfaces (hover `#252a36`); Paper with black text on Ground (hover `#d6dcea`). One solid button per group at most.
 - **Active / Focus:** active scales to 0.98 (off under reduced motion). Transitions run 160ms on the shared easing. Focus is a 2px outline in the current text colour, 3px off.
 - **In a demo:** 36px tall with 16px padding (the Connect toggle); 44px on touch screens.
 - **Note:** where an action is missing, a 44px line of Paper 3 text with a lock icon ("Source is private"). Not a control.
@@ -348,7 +348,7 @@ Lines are 1px solid hairlines: Rule on light, Rule Dark on Ground. Bullets are 8
 Decorative and `aria-hidden`, and an original design: no logo, wordmark or branding on any face, including the back of the lid. Two elements share one box and transform: `.mac-ground` (the surface and contact shadow) and `.mac` (lid with face and display, deck with side edges and front lip). Textures are `noise.svg` (grain) and `deck.svg` (78 keycaps, speaker grilles, trackpad). Driven by custom properties `--open`, `--zoom`, `--scale` and `--fade`, set by site.js from the hero's scroll progress. `--scale` is the zoom's current scale (the cover scale raised to `--zoom`), computed in JS because CSS `pow()` is too new for older mobile browsers, which would drop the whole transform. Defaults are lid open, no zoom.
 
 ### Text shimmer
-Applied to `.reveal` elements (h1, hero lede, Mist heading and paragraph, footer name) and to each project's h2, paragraphs and list. The text is clipped to a 100deg gradient (current colour, then pink at 42%, purple at 52%, transparent at 62%) sized 300% wide; it starts showing the transparent end and slides over 1300ms to the solid current colour, staggered 110ms per line. It runs once, when an IntersectionObserver sees 20% of the element or when a pinned project opens.
+Applied to `.reveal` elements (h1, hero lede, Mist heading and paragraph, footer name) and to each project's h2, paragraphs and list. The text is clipped to a 100deg gradient (current colour, then sky at 42%, deep blue at 52%, transparent at 62%) sized 300% wide; it starts showing the transparent end and slides over 1300ms to the solid current colour, staggered 110ms per line. It runs once, when an IntersectionObserver sees 20% of the element or when a pinned project opens.
 
 ### Statement
 The About paragraph's words light from Ink Dim to Ink as it scrolls from 85% to 45% of the viewport, with a 400ms colour transition. Only with motion; otherwise it is plain Ink.
@@ -358,7 +358,7 @@ A working sample of the app's interface inside a `figure`.
 - **Body:** Surface Dark, 12px corners, Rule Dark border, 24px padding (16px under 420px), 16px gap, 14px text with tabular numerals.
 - **Head band:** app name and context in 13px Paper 3 over a hairline.
 - **Foot band:** a hairline above, the labelled key figure left, a status or action right.
-- **Key figure:** 13px label over a 32px mono value in pink.
+- **Key figure:** 13px label over a 32px mono value in sky blue.
 - **Caption:** 13px Paper 3 below the panel, beginning "Fig. n · Illustration with sample values", then what to operate.
 
 The three panels:
@@ -383,7 +383,7 @@ Under `prefers-reduced-motion: reduce`: the hero is not pinned and the laptop re
 ## Do's and Don'ts
 
 ### Do:
-- **Do** keep the page black and white, and let pink and purple arrive only through the shimmer, the display glow and the demo figures.
+- **Do** keep the page black and white, and let sky and deep blue arrive only through the shimmer, the display glow and the demo figures.
 - **Do** build a new showcase as a demo panel: Surface Dark, 12px corners, Rule Dark hairline, head band, labelled key figure, caption below.
 - **Do** make a demo operable with native inputs tinted Paper and keep its starting state in the markup. It must stay operable when tilted.
 - **Do** caption every demo "Fig. n · Illustration with sample values". Demo values are labelled samples.
@@ -395,7 +395,7 @@ Under `prefers-reduced-motion: reduce`: the hero is not pinned and the laptop re
 - **Do** keep hover purely decorative, and put hover on controls that are tapped in place (demo rows, segments, buttons on Ground) inside `@media (hover: hover)` so the colour doesn't stick after a tap.
 
 ### Don't:
-- **Don't** use pink or purple as a button, link, border, hover or resting text colour.
+- **Don't** use sky or deep blue as a button, link, border, hover or resting text colour.
 - **Don't** use Steady Green as anything but the 8px status dot.
 - **Don't** put kickers or eyebrow labels above headings.
 - **Don't** set labels, links or prose in Fragment Mono.

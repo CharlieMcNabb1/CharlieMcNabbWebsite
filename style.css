@@ -1,23 +1,27 @@
 :root {
-  /* Black and white carry the page; pink and purple only shimmer through text as it appears */
+  /* Night and paper carry the page, both tinted toward the hero's blue ASCII horizon. The horizon's own
+     sky and deep blue are the only accents: they shimmer through text as it appears and mark each demo's key figure. */
   --white: #ffffff;
   --black: #000000;
-  --ink: #171717;
-  --ink-2: #575757;
-  --ink-dim: #8c8c8c;
-  --rule: rgba(0, 0, 0, 0.12);
-  --mist: #f5f5f5;
-  --paper: #f5f5f5;
-  /* The dark ground is the Center Stage studio base, so the nav, the laptop and the stage read as one room */
-  --ground: #121215;
-  --paper-2: #b0b0b8;
-  --paper-3: #96969f;
-  --rule-dark: rgba(255, 255, 255, 0.1);
-  --surface-dark: #18181c;
+  --ink: #121620;
+  --ink-2: #4f5666;
+  --ink-dim: #8b92a1;
+  --rule: rgba(14, 17, 23, 0.12);
+  --mist: #f1f4fa;
+  --paper: #f6f8ff;
+  /* The dark ground sits under the ASCII glow, so the nav, the laptop and the stage read as one night */
+  --ground: #0e1117;
+  --paper-2: #aeb5c4;
+  --paper-3: #939bac;
+  --rule-dark: rgba(246, 248, 255, 0.1);
+  --surface-dark: #161a23;
   --fill-dark: rgba(255, 255, 255, 0.06);
-  --pink: #ff6fa8;
-  --purple: #a06bff;
+  --sky: #38bdf8;
+  --deep: #1e3fd8;
   --steady: #34d27a;
+  /* Hover steps: Paper and Ground each moved one notch toward the other */
+  --paper-hover: #d6dcea;
+  --ground-hover: #252a36;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --sans: "Host Grotesk", system-ui, sans-serif;
   --mono: "Fragment Mono", ui-monospace, monospace;
@@ -25,8 +29,8 @@
 
 * { box-sizing: border-box; }
 
-html { scrollbar-color: #929292 var(--white); }
-::selection { background: var(--pink); color: var(--black); }
+html { scrollbar-color: var(--paper-3) var(--white); }
+::selection { background: var(--sky); color: var(--black); }
 
 body {
   margin: 0;
@@ -52,10 +56,64 @@ a, .btn, .hz label { transition: color 160ms var(--ease), background-color 160ms
 .wrap { max-width: 1408px; margin: 0 auto; padding: 0 24px; }
 
 /* Nav */
-/* The nav sits on the same ground as the hero; the shadow and clip carry it edge to edge */
-.nav { display: flex; align-items: center; gap: 40px; height: 72px; background: var(--ground); color: var(--paper); box-shadow: 0 0 0 100vmax var(--ground); clip-path: inset(0 -100vmax); }
-.nav .btn-solid { background: var(--paper); border-color: var(--paper); color: var(--black); }
-.nav .btn-solid:hover { background: #d4d4d4; border-color: #d4d4d4; }
+/* React Bits GlassSurface: the component's CSS, less the WebGL and shape parts glass.js doesn't port */
+.glass-surface { position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; transition: opacity 0.26s ease-out; }
+.glass-surface__filter { width: 100%; height: 100%; pointer-events: none; position: absolute; inset: 0; opacity: 0; z-index: -1; }
+.glass-surface__content { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; padding: 0.5rem; border-radius: inherit; position: relative; z-index: 1; }
+.glass-surface--svg {
+  background: light-dark(hsl(0 0% 100% / var(--glass-frost, 0)), hsl(0 0% 0% / var(--glass-frost, 0)));
+  backdrop-filter: var(--filter-id, url(#glass-filter)) saturate(var(--glass-saturation, 1));
+  box-shadow:
+    0 0 2px 1px light-dark(color-mix(in oklch, black, transparent 85%), color-mix(in oklch, white, transparent 65%)) inset,
+    0 0 10px 4px light-dark(color-mix(in oklch, black, transparent 90%), color-mix(in oklch, white, transparent 85%)) inset,
+    0px 4px 16px rgba(17, 17, 26, 0.05),
+    0px 8px 24px rgba(17, 17, 26, 0.05),
+    0px 16px 56px rgba(17, 17, 26, 0.05),
+    0px 4px 16px rgba(17, 17, 26, 0.05) inset,
+    0px 8px 24px rgba(17, 17, 26, 0.05) inset,
+    0px 16px 56px rgba(17, 17, 26, 0.05) inset;
+}
+.glass-surface--fallback {
+  background: light-dark(hsl(0 0% 100% / calc(0.12 + var(--glass-frost, 0) * 0.5)), hsl(0 0% 100% / calc(0.04 + var(--glass-frost, 0) * 0.3)));
+  -webkit-backdrop-filter: blur(12px) saturate(calc(var(--glass-saturation, 1) * 1.4)) brightness(1.04);
+  backdrop-filter: blur(12px) saturate(calc(var(--glass-saturation, 1) * 1.4)) brightness(1.04);
+  box-shadow:
+    inset 0 1px 0 0 light-dark(hsl(0 0% 100% / 0.85), hsl(0 0% 100% / 0.3)),
+    inset 0 -1px 0 0 light-dark(hsl(0 0% 100% / 0.35), hsl(0 0% 100% / 0.08)),
+    0 0 2px 1px light-dark(color-mix(in oklch, black, transparent 88%), color-mix(in oklch, white, transparent 72%)) inset,
+    0 0 12px 3px light-dark(color-mix(in oklch, white, transparent 72%), color-mix(in oklch, white, transparent 90%)) inset,
+    0px 4px 16px rgba(17, 17, 26, 0.06),
+    0px 8px 24px rgba(17, 17, 26, 0.06),
+    0px 16px 56px rgba(17, 17, 26, 0.06);
+}
+.glass-surface__sheen, .glass-surface__rim { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; }
+/* The sheen and rim belong to the frosted look only, as in the component */
+.glass-surface--svg :is(.glass-surface__sheen, .glass-surface__rim) { display: none; }
+.glass-surface__sheen {
+  background: linear-gradient(135deg, light-dark(hsl(0 0% 100% / 0.42), hsl(0 0% 100% / 0.14)) 0%, transparent 42%, transparent 64%, light-dark(hsl(0 0% 100% / 0.18), hsl(0 0% 100% / 0.05)) 100%);
+}
+.glass-surface__rim {
+  padding: 3px;
+  background: linear-gradient(150deg, light-dark(hsl(0 0% 100% / 0.7), hsl(0 0% 100% / 0.34)), light-dark(hsl(0 0% 100% / 0.1), hsl(0 0% 100% / 0.03)) 45%, light-dark(hsl(0 0% 100% / 0.08), hsl(0 0% 100% / 0.02)) 60%, light-dark(hsl(0 0% 100% / 0.42), hsl(0 0% 100% / 0.18)));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass-surface--fallback { background: light-dark(hsl(0 0% 100% / 0.72), hsl(0 0% 12% / 0.72)); }
+}
+
+/* The nav: a glass pill floating over the top of the hero, so the ASCII glow bends through its edges.
+   It scrolls away with the page. color-scheme picks the component's dark-surface values. */
+.nav {
+  position: absolute; z-index: 10; top: 16px; left: 50%; translate: -50% 0;
+  width: min(1360px, calc(100% - 32px)); height: 60px; border-radius: 30px;
+  color: var(--paper); color-scheme: dark; --glass-frost: 0.1;
+}
+.nav-bar { justify-content: flex-start; gap: 40px; padding: 0 8px 0 24px; }
+/* Rounded to sit concentric in the pill (the pill's radius less the 8px inset) */
+.nav .btn-solid { background: var(--paper); border-color: var(--paper); color: var(--black); border-radius: 22px; }
+.nav .btn-solid:hover { background: var(--paper-hover); border-color: var(--paper-hover); }
 .wordmark { display: inline-flex; align-items: center; min-height: 44px; font-size: 18px; font-weight: 500; letter-spacing: -0.01em; text-decoration: none; }
 .nav-sections { display: flex; gap: 28px; margin-right: auto; }
 .nav-links { display: flex; align-items: center; gap: 24px; }
@@ -72,7 +130,7 @@ a, .btn, .hz label { transition: color 160ms var(--ease), background-color 160ms
 .btn:hover { border-color: currentColor; }
 .btn:active { transform: scale(0.98); }
 .btn-solid { background: var(--ground); border-color: var(--ground); color: var(--white); }
-.btn-solid:hover { background: #323232; border-color: #323232; }
+.btn-solid:hover { background: var(--ground-hover); border-color: var(--ground-hover); }
 .btn-solid:focus-visible { outline-color: var(--ink); }
 
 /* The dark run: the laptop hero and the project stage share the studio ground */
@@ -89,8 +147,9 @@ a, .btn, .hz label { transition: color 160ms var(--ease), background-color 160ms
 .hero-bg { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
 .hero-bg canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
 /* The glow is brightest behind the headline, so a soft patch of ground keeps the white text readable */
-.hero-text { background: radial-gradient(42% 40% at 50% 64%, rgba(18, 18, 21, 0.8), rgba(18, 18, 21, 0.45) 60%, transparent); }
-.hero-text { z-index: 1; padding: clamp(48px, 16vh, 160px) 24px 48px; text-align: center; opacity: calc(1 - var(--fade)); }
+.hero-text { background: radial-gradient(42% 40% at 50% 64%, rgba(14, 17, 23, 0.8), rgba(14, 17, 23, 0.45) 60%, transparent); }
+/* The top padding clears the floating nav */
+.hero-text { z-index: 1; padding: clamp(104px, 16vh, 160px) 24px 48px; text-align: center; opacity: calc(1 - var(--fade)); }
 h1 { max-width: 15em; margin: 0 auto; font-size: clamp(32px, 4.6vw, 68px); line-height: 1.04; letter-spacing: -0.035em; }
 .lede { max-width: 30rem; margin: 20px auto 0; font-size: 18px; line-height: 28px; color: var(--paper-2); }
 
@@ -213,7 +272,8 @@ h1 { max-width: 15em; margin: 0 auto; font-size: clamp(32px, 4.6vw, 68px); line-
 
 /* The stage: the three projects. Wide screens pin it (see the media query below) */
 .stage { color-scheme: dark; accent-color: var(--paper); }
-.stage-pin { max-width: 1408px; margin: 0 auto; padding: 0 24px; }
+/* The pin carries the ground, so once the stage takes over it covers the zoomed laptop's dark display edge to edge */
+.stage-pin { max-width: 1408px; margin: 0 auto; padding: 0 24px; background: var(--ground); box-shadow: 0 0 0 100vmax var(--ground); clip-path: inset(0 -100vmax); }
 .tabs { display: none; }
 .project { padding: 96px 0; }
 .project + .project { border-top: 1px solid var(--rule-dark); }
@@ -226,7 +286,7 @@ h2 { font-size: clamp(32px, 3.6vw, 52px); line-height: 1.05; }
 .dark .btn { border-color: var(--rule-dark); }
 @media (hover: hover) { .dark .btn:hover { border-color: var(--paper); } }
 .dark .btn-solid { background: var(--paper); border-color: var(--paper); color: var(--black); }
-@media (hover: hover) { .dark .btn-solid:hover { background: #d4d4d4; border-color: #d4d4d4; } }
+@media (hover: hover) { .dark .btn-solid:hover { background: var(--paper-hover); border-color: var(--paper-hover); } }
 .dark .btn-solid:focus-visible { outline-color: var(--paper); }
 .note { display: inline-flex; align-items: center; gap: 8px; height: 44px; color: var(--paper-3); font-size: 15px; }
 
@@ -242,7 +302,7 @@ figcaption { margin-top: 16px; font-size: 13px; color: var(--paper-3); }
 .label { font-size: 13px; color: var(--paper-3); }
 .pv-head { display: flex; justify-content: space-between; gap: 12px; padding-bottom: 16px; border-bottom: 1px solid var(--rule-dark); color: var(--paper-3); font-size: 13px; }
 .pv-foot { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; padding-top: 16px; border-top: 1px solid var(--rule-dark); }
-.figure { display: block; margin-top: 4px; white-space: nowrap; font-size: 32px; line-height: 1; color: var(--pink); }
+.figure { display: block; margin-top: 4px; white-space: nowrap; font-size: 32px; line-height: 1; color: var(--sky); }
 .dot { display: inline-block; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--steady); margin-right: 8px; }
 
 .rows { display: grid; gap: 4px; }
@@ -310,7 +370,7 @@ figcaption { margin-top: 16px; font-size: 13px; color: var(--paper-3); }
   .js .project:not(.open) .project-text { visibility: hidden; }
   /* Semi-3D: the panel is a real, clickable element tilted in perspective, with a lit near edge.
      It arrives centred and facing up, then slides left and turns toward its text. */
-  .js .pv { box-shadow: -1px 0 0 #3a3a3d, -2px 1px 0 #303033, -3px 2px 0 #26262a, -4px 3px 0 #1c1c1f, -5px 4px 0 #141416; }
+  .js .pv { box-shadow: -1px 0 0 #343946, -2px 1px 0 #2c303b, -3px 2px 0 #242832, -4px 3px 0 #1c1f28, -5px 4px 0 #14171e; }
   .js .demo { translate: calc((100cqw - 100%) / 2) 0; transform: perspective(1600px) rotateX(10deg) scale(1.04); }
   .js .open .demo { translate: 0 0; transform: perspective(1600px) rotateY(11deg) rotateX(2deg); }
   .js .project-text .actions { opacity: 0; }
@@ -326,9 +386,9 @@ figcaption { margin-top: 16px; font-size: 13px; color: var(--paper-3); }
   .js .hero-text { position: absolute; inset: 0 0 auto; }
   .js :is(.mac, .mac-ground) { grid-area: 1 / 1; }
 
-  /* Shimmer: text arrives as a pink and purple sweep and settles to its own colour */
+  /* Shimmer: text arrives as a sky to deep blue sweep and settles to its own colour */
   .js :is(.reveal, .project-text > :is(h2, p, ul)) {
-    background: linear-gradient(100deg, currentColor 0 33%, var(--pink) 42%, var(--purple) 52%, transparent 62%) 100% 0 / 300% 100% no-repeat;
+    background: linear-gradient(100deg, currentColor 0 33%, var(--sky) 42%, var(--deep) 52%, transparent 62%) 100% 0 / 300% 100% no-repeat;
     -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
   }
   .js :is(.reveal.open, .open .project-text > :is(h2, p, ul)) { animation: shimmer 1300ms var(--ease) calc(var(--i, 0) * 110ms) both; }
@@ -367,7 +427,9 @@ figcaption { margin-top: 16px; font-size: 13px; color: var(--paper-3); }
 
 /* Small screens */
 @media (max-width: 720px) {
-  .nav { gap: 16px; height: 64px; }
+  .nav { height: 56px; border-radius: 28px; }
+  .nav-bar { gap: 12px; padding-left: 20px; }
+  .wordmark { font-size: 16px; white-space: nowrap; }
   .nav-sections { display: none; }
   .nav-links { margin-left: auto; gap: 16px; }
   .lede { font-size: 16px; line-height: 24px; }
