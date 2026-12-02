@@ -387,11 +387,11 @@ figcaption { margin-top: 16px; font-size: 13px; color: var(--paper-3); }
   .js :is(.mac, .mac-ground) { grid-area: 1 / 1; }
 
   /* Shimmer: text arrives as a sky to deep blue sweep and settles to its own colour */
-  .js :is(.reveal, .project-text > :is(h2, p, ul)) {
+  .js :is(.reveal, .project-text > :is(h2, p), .points li) {
     background: linear-gradient(100deg, currentColor 0 33%, var(--sky) 42%, var(--deep) 52%, transparent 62%) 100% 0 / 300% 100% no-repeat;
     -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
   }
-  .js :is(.reveal.open, .open .project-text > :is(h2, p, ul)) { animation: shimmer 1300ms var(--ease) calc(var(--i, 0) * 110ms) both; }
+  .js :is(.reveal.open, .open .project-text > :is(h2, p), .open .points li) { animation: shimmer 1300ms var(--ease) calc(var(--i, 0) * 110ms) both; }
   @keyframes shimmer { to { background-position: 0 0; } }
   .lede, .project-text > :nth-child(2), .mist p { --i: 1; }
   .project-text > :nth-child(3) { --i: 2; }
