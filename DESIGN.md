@@ -220,6 +220,7 @@ The user first asked for the 3D to be generated with Higgsfield. The account cou
 **Key Characteristics:**
 - Black and white for nearly everything; pink and purple only in the shimmer, the display glow and the demo figures
 - A CSS 3D space black laptop in matte anodised aluminium (lid, deck, keycaps, trackpad, rounded side edges, front lip), with no logo or branding anywhere, sitting on a faintly lit surface. It opens and zooms into its display over a 320svh pinned hero
+- Behind the hero, React Bits' Gradient ASCII ("atmosphere" preset: `#1e3fd8` `#f6f8ff` `#a5d8ff` `#38bdf8`, horizon shape, 18px cells in Fragment Mono): a blue horizon glow drawn in ASCII that scrambles under the cursor. `ascii.js` is the component's WebGL code without its React wrapper. A soft radial patch of Ground (0.8 to 0.45 alpha) sits behind the headline so white text stays readable on the glow
 - A pinned project stage where each demo arrives centred and tilted, then slides left and turns toward its text
 - Demo panels that are operable with native checkboxes, radios, a toggle button and a range input, tilted or not
 - Light (300) display type with tight tracking; mono for values and the terminal demo only
