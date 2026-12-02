@@ -8,12 +8,13 @@
   --rule: rgba(0, 0, 0, 0.12);
   --mist: #f5f5f5;
   --paper: #f5f5f5;
-  --paper-2: #a3a3a3;
-  --paper-3: #929292;
-  --rule-dark: rgba(255, 255, 255, 0.14);
-  --surface-dark: #0d0d0d;
+  /* The dark ground is the Center Stage studio base, so the nav, the laptop and the stage read as one room */
+  --ground: #121215;
+  --paper-2: #b0b0b8;
+  --paper-3: #96969f;
+  --rule-dark: rgba(255, 255, 255, 0.1);
+  --surface-dark: #18181c;
   --fill-dark: rgba(255, 255, 255, 0.06);
-  --shell: #1d1d1f;
   --pink: #ff6fa8;
   --purple: #a06bff;
   --steady: #34d27a;
@@ -51,8 +52,8 @@ a, .btn, .hz label { transition: color 160ms var(--ease), background-color 160ms
 .wrap { max-width: 1408px; margin: 0 auto; padding: 0 24px; }
 
 /* Nav */
-/* The nav sits on the same black as the hero; the shadow and clip carry the black edge to edge */
-.nav { display: flex; align-items: center; gap: 40px; height: 72px; background: var(--black); color: var(--paper); box-shadow: 0 0 0 100vmax var(--black); clip-path: inset(0 -100vmax); }
+/* The nav sits on the same ground as the hero; the shadow and clip carry it edge to edge */
+.nav { display: flex; align-items: center; gap: 40px; height: 72px; background: var(--ground); color: var(--paper); box-shadow: 0 0 0 100vmax var(--ground); clip-path: inset(0 -100vmax); }
 .nav .btn-solid { background: var(--paper); border-color: var(--paper); color: var(--black); }
 .nav .btn-solid:hover { background: #d4d4d4; border-color: #d4d4d4; }
 .wordmark { display: inline-flex; align-items: center; min-height: 44px; font-size: 18px; font-weight: 500; letter-spacing: -0.01em; text-decoration: none; }
@@ -70,12 +71,12 @@ a, .btn, .hz label { transition: color 160ms var(--ease), background-color 160ms
 }
 .btn:hover { border-color: currentColor; }
 .btn:active { transform: scale(0.98); }
-.btn-solid { background: var(--black); border-color: var(--black); color: var(--white); }
+.btn-solid { background: var(--ground); border-color: var(--ground); color: var(--white); }
 .btn-solid:hover { background: #323232; border-color: #323232; }
 .btn-solid:focus-visible { outline-color: var(--ink); }
 
-/* The dark run: the laptop hero and the project stage share one black ground */
-.dark { background: var(--black); color: var(--paper); }
+/* The dark run: the laptop hero and the project stage share the studio ground */
+.dark { background: var(--ground); color: var(--paper); }
 
 /* Hero. site.js drives --open (lid), --zoom (into the screen), --scale (the zoom's current scale, computed
    in JS because CSS pow() is too new for older mobile browsers) and --fade (headline). The defaults are
@@ -277,7 +278,7 @@ figcaption { margin-top: 16px; font-size: 13px; color: var(--paper-3); }
 .mist p { margin-top: 12px; max-width: 34rem; font-size: 18px; line-height: 28px; color: var(--ink-2); }
 
 /* Footer: the name at the wordmark's size */
-.footer { background: var(--black); color: var(--paper); padding: 48px 0 24px; overflow: hidden; }
+.footer { background: var(--ground); color: var(--paper); padding: 48px 0 24px; overflow: hidden; }
 .footer-links { display: flex; flex-wrap: wrap; gap: 8px 32px; font-size: 15px; color: var(--paper-2); }
 .footer-links a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
 .footer-links a:hover { color: var(--paper); }

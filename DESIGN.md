@@ -1,6 +1,6 @@
 ---
 name: Charlie McNabb
-description: Black and white, a CSS laptop that opens and zooms into a black project stage, and a pink to purple shimmer that sweeps through text once and settles.
+description: Black and white on a near-black studio ground, a CSS laptop that opens and zooms into the project stage on that same ground, and a pink to purple shimmer that sweeps through text once and settles.
 colors:
   white: "#ffffff"
   black: "#000000"
@@ -10,10 +10,11 @@ colors:
   rule: "rgba(0, 0, 0, 0.12)"
   mist: "#f5f5f5"
   paper: "#f5f5f5"
-  paper-2: "#a3a3a3"
-  paper-3: "#929292"
-  rule-dark: "rgba(255, 255, 255, 0.14)"
-  surface-dark: "#0d0d0d"
+  paper-2: "#b0b0b8"
+  paper-3: "#96969f"
+  rule-dark: "rgba(255, 255, 255, 0.1)"
+  surface-dark: "#18181c"
+  ground: "#121215"
   fill-dark: "rgba(255, 255, 255, 0.06)"
   shell: "#1d1d1f"
   pink: "#ff6fa8"
@@ -109,7 +110,7 @@ components:
     padding: "0 20px"
     height: "44px"
   button-solid:
-    backgroundColor: "{colors.black}"
+    backgroundColor: "{colors.ground}"
     textColor: "{colors.white}"
     typography: "{typography.control}"
     rounded: "{rounded.control}"
@@ -136,7 +137,7 @@ components:
     padding: "0 16px"
     height: "36px"
   nav:
-    backgroundColor: "{colors.black}"
+    backgroundColor: "{colors.ground}"
     textColor: "{colors.paper}"
     typography: "{typography.link}"
     height: "72px"
@@ -208,7 +209,7 @@ components:
 
 **Creative North Star: "Open the Laptop, Operate the Work"**
 
-The page is black and white. A black nav band leads into a black hero where a laptop, built entirely in CSS 3D, sits closed under the headline. Scrolling opens its lid, its display lights white and throws its light across the keys, and the view then zooms into that display until it fills the screen and goes dark. The dark lands on the project stage, where each project's demo arrives tilted in space and then turns toward its text. After the stage come a white About statement, a pale grey links panel and a black footer.
+The page is black and white. A nav band on Ground (`#121215`, the near-black of a React Bits Center Stage studio) leads into a Ground hero where a laptop, built entirely in CSS 3D, sits closed under the headline. Scrolling opens its lid, its display lights white and throws its light across the keys, and the view then zooms into that display until it fills the screen and goes dark. The dark lands on the project stage, where each project's demo arrives tilted in space and then turns toward its text. After the stage come a white About statement, a pale grey links panel and a black footer.
 
 The projects are shown as instruments, not screenshots. Each demo is a dark panel that behaves like a small piece of the real app: tick rows to change a total, pick a refresh rate, drag control rods and watch a controller step them back. They stay fully operable while tilted. Every demo is captioned as an illustration with sample values.
 
@@ -227,7 +228,7 @@ The user first asked for the 3D to be generated with Higgsfield. The account cou
 
 ## Colors
 
-Neutral greys on white and black, one laptop shell grey, a two-colour shimmer, and one small signal.
+Neutral greys on white and on Ground, one laptop shell grey, a two-colour shimmer, and one small signal.
 
 ### Primary
 - **Shimmer Pink** (pink) and **Shimmer Purple** (purple): the moving band in the text shimmer, the 115deg gradient on the laptop display while it is open, and (pink alone) the key figure in each demo. Pink is also the text selection background, with black text.
@@ -237,17 +238,18 @@ Neutral greys on white and black, one laptop shell grey, a two-colour shimmer, a
 
 ### Neutral
 - **White** (white): the page under About, the statement panel.
-- **Black** (black): the nav band, the hero and stage (one continuous dark run), the laptop display, the footer, and the solid button on light surfaces.
+- **Ground** (ground): `#121215`, the base of the React Bits Center Stage studio background. The nav band, the hero and stage (one continuous dark run), the footer, and the solid button on light surfaces. The laptop keeps its own colours on it.
+- **Black** (black): the laptop display, its contact shadow, and text on Paper (the solid button on Ground, the selected segment) and on the pink text selection.
 - **Ink** (ink): text on white and Mist, and the lit words of the statement.
 - **Ink 2** (ink-2): the paragraph on the Mist panel.
 - **Ink Dim** (ink-dim): statement words not yet lit.
 - **Rule** (rule): the 1px button outline on light surfaces.
 - **Mist** (mist): the links panel background.
-- **Paper** (paper): primary text on black, the solid button on black, the selected segment, the meter fill, the native control accent.
-- **Paper 2** (paper-2): secondary text on black: the hero lede, bullet points, unselected segments, footer links, nav link hover.
-- **Paper 3** (paper-3): quiet text on black: stack lines, labels, captions, demo head bands, inactive tabs, unticked rows.
-- **Rule Dark** (rule-dark): every hairline on black and the outline button there.
-- **Surface Dark** (surface-dark): the demo panel body.
+- **Paper** (paper): primary text on Ground, the solid button on Ground, the selected segment, the meter fill, the native control accent.
+- **Paper 2** (paper-2): secondary text on Ground: the hero lede, bullet points, unselected segments, footer links, nav link hover.
+- **Paper 3** (paper-3): quiet text on Ground: stack lines, labels, captions, demo head bands, inactive tabs, unticked rows.
+- **Rule Dark** (rule-dark): every hairline on Ground and the outline button there.
+- **Surface Dark** (surface-dark): the demo panel body, one step up from Ground; it is the studio's second colour (`#18181c`).
 - **Fill Dark** (fill-dark): rows, the segment track and the meter track. Row hover raises it to white at 0.1 alpha.
 - **Shell** (shell): the laptop's lid and deck, in near-black neutral greys from `#4b4a4e` (where the lid's far end catches light) down to `#141416`, under a fine white grain.
 
@@ -291,13 +293,13 @@ h1 and h2 share weight 300, negative tracking and balanced wrapping. Paragraphs 
 The page reads top to bottom: nav band, hero, stage, About, footer.
 
 - **Wrap:** content capped at 1408px with 24px gutters (nav, stage, About, footer).
-- **Nav band:** 72px tall on black (64px under 720px), extended edge to edge with a spread box-shadow and clip-path. Wordmark, section links (hidden under 720px), then LinkedIn and a solid GitHub button. It scrolls away.
+- **Nav band:** 72px tall on Ground (64px under 720px), extended edge to edge with a spread box-shadow and clip-path. Wordmark, section links (hidden under 720px), then LinkedIn and a solid GitHub button. It scrolls away.
 - **Hero:** with motion and JavaScript, 320svh tall with a 100svh sticky frame (vh where svh is unsupported). svh, the viewport with the mobile browser bars showing, keeps the frame fully visible and steady as the bars hide; site.js measures progress against the frame's own height, not `innerHeight`, for the same reason. Over the first half of its scroll the lid opens (eased with a cubic out); over the second half the laptop scales about the display's centre until the display covers the viewport by 10% and squares up to the camera. The headline overlays the scene and fades out over the first 12%. At rest (no motion or no JavaScript) the hero is one screen tall with the headline above an open laptop.
 - **Laptop size:** `min(84vw, 80svh, 880px)` wide (80vh without svh support), lid aspect 1.545, with room below for the deck.
 - **Stage:** below the pin breakpoint the three projects stack with 96px padding (72px under 720px), hairlines between them and the demo 48px under the text.
 - **Pinned stage:** at least 1024px wide and 720px tall, with JavaScript. The stage is 490svh with a sticky 100svh frame: a 64px tab row on a hairline, then the projects stacked in place, one shown at a time. Each project is a 6fr/5fr grid with a 72px gap, demo left and text right. With motion, the stage starts 100svh early (overlapping the hero by one screen) so the first demo appears where the display was, and it fades in once the stage is live.
 - **About:** a 16px inset column (8px under 720px) of two 12px panels with a 16px gap: the statement on white, then the Mist links panel.
-- **Footer:** black, 48px top and 24px bottom. Links, then the name 64 to 176px below.
+- **Footer:** Ground, 48px top and 24px bottom. Links, then the name 64 to 176px below.
 
 Spacing steps in use: 4, 8, 12, 16, 24, 32, 48, 72 and 96px. Text columns are capped at 34rem (pitch, points, Mist paragraph) and 30rem (hero lede). Breakpoints: 720px, 420px, and the pin condition of 1024 by 720.
 
@@ -323,20 +325,20 @@ The laptop's finish and light are all static gradients and two SVG files; nothin
 
 Two corner sizes: 12px for panels (About panels, demo panels) and 8px for controls (buttons, rows, segment track, skip link). Nested parts step down: 4px for a segment and the focus ring, 2px for the meter. The laptop lid and deck round at 2.2% of its width. The status dot is a circle.
 
-Lines are 1px solid hairlines: Rule on light, Rule Dark on black. Bullets are 8px by 1px dashes. The active tab gets a 1px Paper line on the tab row's hairline. Checkboxes, radios and the range input are native controls tinted Paper.
+Lines are 1px solid hairlines: Rule on light, Rule Dark on Ground. Bullets are 8px by 1px dashes. The active tab gets a 1px Paper line on the tab row's hairline. Checkboxes, radios and the range input are native controls tinted Paper.
 
 ## Components
 
 ### Buttons
 - **Shape:** 8px corners, 44px tall, 20px side padding, 15px medium text, optional 16px trailing arrow icon with an 8px gap.
-- **Outline:** no fill, inherited text colour. Border is Rule on light surfaces and Rule Dark on black; hover brings it to the text colour.
-- **Solid:** black with white text on light surfaces (hover `#323232`); Paper with black text on black (hover `#d4d4d4`). One solid button per group at most.
+- **Outline:** no fill, inherited text colour. Border is Rule on light surfaces and Rule Dark on Ground; hover brings it to the text colour.
+- **Solid:** Ground with white text on light surfaces (hover `#323232`); Paper with black text on Ground (hover `#d4d4d4`). One solid button per group at most.
 - **Active / Focus:** active scales to 0.98 (off under reduced motion). Transitions run 160ms on the shared easing. Focus is a 2px outline in the current text colour, 3px off.
 - **In a demo:** 36px tall with 16px padding (the Connect toggle); 44px on touch screens.
 - **Note:** where an action is missing, a 44px line of Paper 3 text with a lock icon ("Source is private"). Not a control.
 
 ### Navigation
-- **Nav band:** 15px links on black with a 44px hit height (the wordmark too); on touch screens the section links are also at least 44px wide. Hover is Paper 2.
+- **Nav band:** 15px links on Ground with a 44px hit height (the wordmark too); on touch screens the section links are also at least 44px wide. Hover is Paper 2.
 - **Project tabs:** pinned stage only. 15px Paper 3 text on a 64px line with a 32px gap; hover and current (`aria-current`) are Paper, and current gets the 1px Paper underline. Clicking a tab scrolls just past that project's 30% mark so it arrives with its text showing.
 - **Footer links:** 15px Paper 2, hover Paper, 44px hit height.
 - **Skip link:** white with black text, 8px corners, top left on focus.
@@ -389,7 +391,7 @@ Under `prefers-reduced-motion: reduce`: the hero is not pinned and the laptop re
 - **Do** keep hidden start states inside `prefers-reduced-motion: no-preference`.
 - **Do** keep page-level links and buttons at a 44px hit height, and every control at least 44px on touch screens (`pointer: coarse`).
 - **Do** light and texture the laptop with static gradients, inset box-shadows and SVG images only. It is transformed every frame, so no CSS `filter`, `backdrop-filter` or blur on any part of it.
-- **Do** keep hover purely decorative, and put hover on controls that are tapped in place (demo rows, segments, buttons on black) inside `@media (hover: hover)` so the colour doesn't stick after a tap.
+- **Do** keep hover purely decorative, and put hover on controls that are tapped in place (demo rows, segments, buttons on Ground) inside `@media (hover: hover)` so the colour doesn't stick after a tap.
 
 ### Don't:
 - **Don't** use pink or purple as a button, link, border, hover or resting text colour.
