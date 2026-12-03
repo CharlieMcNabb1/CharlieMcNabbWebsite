@@ -209,7 +209,7 @@ components:
 
 **Creative North Star: "Open the Laptop, Operate the Work"**
 
-The page is black and white. A nav band on Ground (`#0e1117`, the night blue-black under the hero's ASCII horizon) leads into a Ground hero where a laptop, built entirely in CSS 3D, sits closed under the headline. Scrolling opens its lid, its display lights white and throws its light across the keys, and the view then zooms into that display until it fills the screen and goes dark. The dark lands on the project stage, where each project's demo arrives tilted in space and then turns toward its text. After the stage come a white About statement, a pale grey links panel and a black footer.
+The page is black and white. A nav band on Ground (`#0e1117`, the night blue-black under the hero's letter field) leads into a Ground hero where a laptop, built entirely in CSS 3D, sits closed under the headline. Scrolling opens its lid, its display lights white and throws its light across the keys, and the view then zooms into that display until it fills the screen and goes dark. The dark lands on the project stage, where each project's demo arrives tilted in space and then turns toward its text. After the stage come a white About statement, a pale grey links panel and a black footer.
 
 The projects are shown as instruments, not screenshots. Each demo is a dark panel that behaves like a small piece of the real app: tick rows to change a total, pick a refresh rate, drag control rods and watch a controller step them back. They stay fully operable while tilted. Every demo is captioned as an illustration with sample values.
 
@@ -220,7 +220,7 @@ The user first asked for the 3D to be generated with Higgsfield. The account cou
 **Key Characteristics:**
 - Black and white for nearly everything; sky and deep blue only in the shimmer, the display glow and the demo figures
 - A CSS 3D space black laptop in matte anodised aluminium (lid, deck, keycaps, trackpad, rounded side edges, front lip), with no logo or branding anywhere, sitting on a faintly lit surface. It opens and zooms into its display over a 320svh pinned hero
-- Behind the hero, React Bits' Gradient ASCII ("atmosphere" preset: `#1e3fd8` `#f6f8ff` `#a5d8ff` `#38bdf8`, horizon shape, 18px cells in Fragment Mono): a blue horizon glow drawn in ASCII that scrambles under the cursor. `ascii.js` is the component's WebGL code without its React wrapper. A soft radial patch of Ground (0.8 to 0.45 alpha) sits behind the headline so white text stays readable on the glow
+- Behind the hero, React Bits' Letter Glitch (glitch colours `#ffffff` and `#50d5eb`, the component's other defaults): a dim field of monospace letters that keep flickering into white and cyan, and tear under the cursor. `letterglitch.js` is the component's WebGL code without its React wrapper. A soft radial patch of Ground (0.8 to 0.45 alpha) sits behind the headline so white text stays readable over the flares
 - A pinned project stage where each demo arrives centred and tilted, then slides left and turns toward its text
 - Demo panels that are operable with native checkboxes, radios, a toggle button and a range input, tilted or not
 - Light (300) display type with tight tracking; mono for values and the terminal demo only
@@ -239,7 +239,7 @@ Neutrals tinted toward the horizon's blue, on white and on Ground, one laptop sh
 
 ### Neutral
 - **White** (white): the page under About, the statement panel.
-- **Ground** (ground): `#0e1117`, the night under the hero's ASCII horizon, tinted toward its deep blue. The nav band, the hero and stage (one continuous dark run), the footer, and the solid button on light surfaces. The laptop keeps its own colours on it.
+- **Ground** (ground): `#0e1117`, the night under the hero's letter field, tinted toward its deep blue. The nav band, the hero and stage (one continuous dark run), the footer, and the solid button on light surfaces. The laptop keeps its own colours on it.
 - **Black** (black): the laptop display, its contact shadow, and text on Paper (the solid button on Ground, the selected segment) and on the sky text selection.
 - **Ink** (ink): text on white and Mist, and the lit words of the statement.
 - **Ink 2** (ink-2): the paragraph on the Mist panel.
@@ -294,7 +294,7 @@ h1 and h2 share weight 300, negative tracking and balanced wrapping. Paragraphs 
 The page reads top to bottom: nav band, hero, stage, About, footer.
 
 - **Wrap:** content capped at 1408px with 24px gutters (nav, stage, About, footer).
-- **Nav:** a React Bits GlassSurface pill floating 16px from the top of the hero, `min(1360px, 100% - 32px)` wide, 60px tall with a 30px radius (56px and 28px under 720px). The ASCII glow behind it bends through its edges (an SVG backdrop filter in Chromium; Safari and Firefox get the component's frosted fallback). Wordmark, section links (hidden under 720px), then LinkedIn and a solid GitHub button rounded to 22px so it sits concentric. It scrolls away with the page.
+- **Nav:** a React Bits GlassSurface pill floating 16px from the top of the hero, `min(1360px, 100% - 32px)` wide, 60px tall with a 30px radius (56px and 28px under 720px). The letter field behind it bends through its edges (an SVG backdrop filter in Chromium; Safari and Firefox get the component's frosted fallback). Wordmark, section links (hidden under 720px), then LinkedIn and a solid GitHub button rounded to 22px so it sits concentric. It scrolls away with the page.
 - **Hero:** with motion and JavaScript, 320svh tall with a 100svh sticky frame (vh where svh is unsupported). svh, the viewport with the mobile browser bars showing, keeps the frame fully visible and steady as the bars hide; site.js measures progress against the frame's own height, not `innerHeight`, for the same reason. Over the first half of its scroll the lid opens (eased with a cubic out); over the second half the laptop scales about the display's centre until the display covers the viewport by 10% and squares up to the camera. The headline overlays the scene and fades out over the first 12%. At rest (no motion or no JavaScript) the hero is one screen tall with the headline above an open laptop.
 - **Laptop size:** `min(84vw, 80svh, 880px)` wide (80vh without svh support), lid aspect 1.545, with room below for the deck.
 - **Stage:** below the pin breakpoint the three projects stack with 96px padding (72px under 720px), hairlines between them and the demo 48px under the text.

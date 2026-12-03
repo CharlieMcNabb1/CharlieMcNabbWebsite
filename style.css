@@ -1,6 +1,6 @@
 :root {
-  /* Night and paper carry the page, both tinted toward the hero's blue ASCII horizon. The horizon's own
-     sky and deep blue are the only accents: they shimmer through text as it appears and mark each demo's key figure. */
+  /* Night and paper carry the page, both tinted toward night blue, under the hero's white and cyan letter field.
+     Sky and deep blue are the only accents: they shimmer through text as it appears and mark each demo's key figure. */
   --white: #ffffff;
   --black: #000000;
   --ink: #121620;
@@ -9,7 +9,7 @@
   --rule: rgba(14, 17, 23, 0.12);
   --mist: #f1f4fa;
   --paper: #f6f8ff;
-  /* The dark ground sits under the ASCII glow, so the nav, the laptop and the stage read as one night */
+  /* The dark ground sits under the letter field, so the nav, the laptop and the stage read as one night */
   --ground: #0e1117;
   --paper-2: #aeb5c4;
   --paper-3: #939bac;
@@ -103,7 +103,7 @@ a, .btn, .hz label { transition: color 160ms var(--ease), background-color 160ms
   .glass-surface--fallback { background: light-dark(hsl(0 0% 100% / 0.72), hsl(0 0% 12% / 0.72)); }
 }
 
-/* The nav: a glass pill floating over the top of the hero, so the ASCII glow bends through its edges.
+/* The nav: a glass pill floating over the top of the hero, so the letter field bends through its edges.
    It scrolls away with the page. color-scheme picks the component's dark-surface values. */
 .nav {
   position: absolute; z-index: 10; top: 16px; left: 50%; translate: -50% 0;
@@ -143,10 +143,10 @@ a, .btn, .hz label { transition: color 160ms var(--ease), background-color 160ms
 /* At rest the headline sits above the open laptop; with motion it overlays the pinned scene (see Motion).
    svh, the viewport with the mobile browser bars showing, keeps the frame fully visible and steady as they hide. */
 .hero-pin { position: relative; min-height: 100vh; min-height: 100svh; overflow: hidden; display: grid; grid-template-rows: auto 1fr; place-items: center; perspective: 1800px; }
-/* The React Bits Gradient ASCII glow fills the frame behind the headline and the laptop */
+/* The React Bits Letter Glitch field fills the frame behind the headline and the laptop */
 .hero-bg { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
 .hero-bg canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
-/* The glow is brightest behind the headline, so a soft patch of ground keeps the white text readable */
+/* Glitching letters flare white, so a soft patch of ground behind the headline keeps it readable */
 .hero-text { background: radial-gradient(42% 40% at 50% 64%, rgba(14, 17, 23, 0.8), rgba(14, 17, 23, 0.45) 60%, transparent); }
 /* The top padding clears the floating nav */
 .hero-text { z-index: 1; padding: clamp(104px, 16vh, 160px) 24px 48px; text-align: center; opacity: calc(1 - var(--fade)); }
