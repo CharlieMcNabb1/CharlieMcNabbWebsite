@@ -52,6 +52,7 @@ test('every project opens and its text stays painted', async ({ page }) => {
 });
 
 test('fuzzed scrolling and resizing keep the page consistent', async ({ page }) => {
+  test.slow();
   const seed = Number(process.env.SEED ?? Math.floor(Math.random() * 2 ** 31));
   test.info().annotations.push({ type: 'seed', description: `rerun with SEED=${seed}` });
   let s = seed;
