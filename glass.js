@@ -1,15 +1,9 @@
-// React Bits GlassSurface (https://reactbits.dev) on the nav, without React. The SVG filter is in index.html;
-// this picks the renderer the way the component does and redraws the filter's displacement map whenever the
-// nav changes size. The radius comes from the CSS, so the map always matches the pill.
-// shortcut: the component's WebGL renderer and `shape` option aren't ported, so Safari and Firefox get its
-// frosted fallback (as they do in the component without a backdrop); port the WebGL path if they need refraction.
+// Source: https://reactbits.dev
 (() => {
   const glass = document.querySelector('.glass-surface');
   if (!glass) return;
-  // The component's props, at its defaults
   const borderWidth = 0.07, brightness = 50, opacity = 0.93, blur = 11, mixBlendMode = 'difference';
 
-  // SVG backdrop filters only work in Chromium
   const ua = navigator.userAgent;
   const probe = document.createElement('div');
   probe.style.backdropFilter = 'url(#glass-filter)';

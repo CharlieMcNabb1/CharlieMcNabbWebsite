@@ -1,0 +1,19 @@
+{
+  "name": "charliemcnabb-website",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "lint": "eslint . && stylelint \"**/*.css\"",
+    "test": "playwright test",
+    "check": "npm run lint && npm test"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.65.2",
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0",
+    "stylelint": "^18.2.0",
+    "stylelint-config-recommended": "^19.1.0"
+  }
+}

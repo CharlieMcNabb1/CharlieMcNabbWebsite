@@ -1,6 +1,4 @@
 :root {
-  /* Night and paper carry the page, both tinted toward night blue, under the hero's white and cyan letter field.
-     Sky and deep blue are the only accents: they shimmer through text as it appears and mark each demo's key figure. */
   --white: #ffffff;
   --black: #000000;
   --ink: #121620;
@@ -9,7 +7,6 @@
   --rule: rgba(14, 17, 23, 0.12);
   --mist: #f1f4fa;
   --paper: #f6f8ff;
-  /* The dark ground sits under the letter field, so the nav, the laptop and the stage read as one night */
   --ground: #0e1117;
   --paper-2: #aeb5c4;
   --paper-3: #939bac;
@@ -19,7 +16,6 @@
   --sky: #38bdf8;
   --deep: #1e3fd8;
   --steady: #34d27a;
-  /* Hover steps: Paper and Ground each moved one notch toward the other */
   --paper-hover: #d6dcea;
   --ground-hover: #252a36;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -44,7 +40,7 @@ h1, h2, p, ul, dl, dd, figure { margin: 0; }
 ul { padding: 0; list-style: none; }
 p, li { text-wrap: pretty; }
 h1, h2 { font-weight: 300; letter-spacing: -0.03em; text-wrap: balance; }
-.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 .skip { position: absolute; left: 16px; top: -64px; z-index: 20; padding: 8px 16px; line-height: 28px; border-radius: 8px; background: var(--white); color: var(--black); text-decoration: none; }
 .skip:focus { top: 16px; }
 
@@ -55,8 +51,6 @@ a, .btn, .hz label { transition: color 160ms var(--ease), background-color 160ms
 
 .wrap { max-width: 1408px; margin: 0 auto; padding: 0 24px; }
 
-/* Nav */
-/* React Bits GlassSurface: the component's CSS, less the WebGL and shape parts glass.js doesn't port */
 .glass-surface { position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; transition: opacity 0.26s ease-out; }
 .glass-surface__filter { width: 100%; height: 100%; pointer-events: none; position: absolute; inset: 0; opacity: 0; z-index: -1; }
 .glass-surface__content { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; padding: 0.5rem; border-radius: inherit; position: relative; z-index: 1; }
@@ -87,7 +81,6 @@ a, .btn, .hz label { transition: color 160ms var(--ease), background-color 160ms
     0px 16px 56px rgba(17, 17, 26, 0.06);
 }
 .glass-surface__sheen, .glass-surface__rim { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; }
-/* The sheen and rim belong to the frosted look only, as in the component */
 .glass-surface--svg :is(.glass-surface__sheen, .glass-surface__rim) { display: none; }
 .glass-surface__sheen {
   background: linear-gradient(135deg, light-dark(hsl(0 0% 100% / 0.42), hsl(0 0% 100% / 0.14)) 0%, transparent 42%, transparent 64%, light-dark(hsl(0 0% 100% / 0.18), hsl(0 0% 100% / 0.05)) 100%);
@@ -103,15 +96,12 @@ a, .btn, .hz label { transition: color 160ms var(--ease), background-color 160ms
   .glass-surface--fallback { background: light-dark(hsl(0 0% 100% / 0.72), hsl(0 0% 12% / 0.72)); }
 }
 
-/* The nav: a glass pill floating over the top of the hero, so the letter field bends through its edges.
-   It scrolls away with the page. color-scheme picks the component's dark-surface values. */
 .nav {
   position: absolute; z-index: 10; top: 16px; left: 50%; translate: -50% 0;
   width: min(1360px, calc(100% - 32px)); height: 60px; border-radius: 30px;
   color: var(--paper); color-scheme: dark; --glass-frost: 0.1;
 }
 .nav-bar { justify-content: flex-start; gap: 40px; padding: 0 8px 0 24px; }
-/* Rounded to sit concentric in the pill (the pill's radius less the 8px inset) */
 .nav .btn-solid { background: var(--paper); border-color: var(--paper); color: var(--black); border-radius: 22px; }
 .nav .btn-solid:hover { background: var(--paper-hover); border-color: var(--paper-hover); }
 .wordmark { display: inline-flex; align-items: center; min-height: 44px; font-size: 18px; font-weight: 500; letter-spacing: -0.01em; text-decoration: none; }
@@ -120,7 +110,6 @@ a, .btn, .hz label { transition: color 160ms var(--ease), background-color 160ms
 .nav a:not(.btn, .wordmark) { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; text-decoration: none; }
 .nav a:not(.btn, .wordmark):hover { color: var(--paper-2); }
 
-/* Buttons: an outline on whatever they sit on, or a solid inverse */
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
 .btn {
   display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 20px;
@@ -133,75 +122,47 @@ a, .btn, .hz label { transition: color 160ms var(--ease), background-color 160ms
 .btn-solid:hover { background: var(--ground-hover); border-color: var(--ground-hover); }
 .btn-solid:focus-visible { outline-color: var(--ink); }
 
-/* The dark run: the laptop hero and the project stage share the studio ground */
 .dark { background: var(--ground); color: var(--paper); }
 
-/* Hero. site.js drives --open (lid), --zoom (into the screen), --scale (the zoom's current scale, computed
-   in JS because CSS pow() is too new for older mobile browsers) and --fade (headline). The defaults are
-   the resting state: lid open, no zoom. */
 .hero { --open: 1; --zoom: 0; --scale: 1; --fade: 0; }
-/* At rest the headline sits above the open laptop; with motion it overlays the pinned scene (see Motion).
-   svh, the viewport with the mobile browser bars showing, keeps the frame fully visible and steady as they hide. */
 .hero-pin { position: relative; min-height: 100vh; min-height: 100svh; overflow: hidden; display: grid; grid-template-rows: auto 1fr; place-items: center; perspective: 1800px; }
-/* The React Bits Letter Glitch field fills the frame behind the headline and the laptop */
 .hero-bg { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
 .hero-bg canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
-/* Glitching letters flare white, so a soft patch of ground behind the headline keeps it readable */
-.hero-text { background: radial-gradient(42% 40% at 50% 64%, rgba(14, 17, 23, 0.8), rgba(14, 17, 23, 0.45) 60%, transparent); }
-/* The top padding clears the floating nav */
-.hero-text { z-index: 1; padding: clamp(104px, 16vh, 160px) 24px 48px; text-align: center; opacity: calc(1 - var(--fade)); }
+.hero-text {
+  background: radial-gradient(42% 40% at 50% 64%, rgba(14, 17, 23, 0.8), rgba(14, 17, 23, 0.45) 60%, transparent);
+  z-index: 1; padding: clamp(104px, 16vh, 160px) 24px 48px; text-align: center; opacity: calc(1 - var(--fade));
+}
 h1 { max-width: 15em; margin: 0 auto; font-size: clamp(32px, 4.6vw, 68px); line-height: 1.04; letter-spacing: -0.035em; }
 .lede { max-width: 30rem; margin: 20px auto 0; font-size: 18px; line-height: 28px; color: var(--paper-2); }
 
-/* The laptop, a space-black 14-inch in proportion. .mac is the lid's box, so scaling it about its centre
-   zooms into the screen. --t is the lid's thickness, --b the body's. */
 .mac, .mac-ground {
   --w: min(84vw, 80vh, 880px); --t: calc(var(--w) * 0.012); --b: calc(var(--w) * 0.026);
-  /* The bottom margin makes room for the deck, which is drawn below the box; the zoom recentres the lid.
-     Both sit in the same grid cell (below the headline at rest), so the ground lines up under the laptop. */
   grid-area: 2 / 1; position: relative; width: var(--w); aspect-ratio: 1.447; margin-bottom: calc(var(--w) * 0.3); transform-style: preserve-3d;
   transform: translateY(calc(var(--zoom) * var(--w) * 0.15)) scale(var(--scale)) rotateX(calc((1 - var(--zoom)) * -24deg));
 }
-/* A custom property can't fall back declaration by declaration, so svh needs its own test */
 @supports (height: 1svh) { .mac, .mac-ground { --w: min(84vw, 80svh, 880px); } }
-/* The surface the laptop sits on, just under its feet. It is its own 3D scene, drawn before the laptop,
-   so it is never depth-sorted against the laptop's planes: one plane, hinged on the same line as the deck. */
 .mac-ground > i {
   position: absolute; left: -70%; right: -70%; top: calc(100% - var(--w) * 0.5); height: calc(var(--w) * 2);
   transform-origin: 50% 25%; transform: translate3d(0, calc(var(--t) + var(--b) * 1.25), calc(var(--t) * 1.2)) rotateX(90deg);
-  /* A faint pool of light on the surface, brighter with the screen */
   background: radial-gradient(48% 46% at 50% 52.5%, rgba(255, 255, 255, calc(0.05 + var(--open) * 0.09)), rgba(255, 255, 255, calc(0.02 + var(--open) * 0.03)) 55%, transparent);
 }
-/* The contact shadow: the base's footprint in black, feathered outwards and heavier towards the front */
 .mac-ground > i::before {
   content: ""; position: absolute; left: 29.17%; width: 41.66%; top: 25%; aspect-ratio: 1.413; border-radius: calc(var(--w) * 0.03); background: var(--black);
   box-shadow: 0 0 calc(var(--w) * 0.012) calc(var(--w) * 0.003) var(--black), 0 calc(var(--w) * 0.012) calc(var(--w) * 0.06) calc(var(--w) * 0.01) rgba(0, 0, 0, 0.75);
 }
-/* No two planes of the laptop may cross. Chrome depth-sorts a preserve-3d scene by splitting any layer
-   that crosses another's plane, and its software compositor (used when the GPU is off or blocklisted)
-   drops some of the split tiles, leaving holes. The two crossings were the screen glow spilling past
-   the face's top edge into the lid's top-edge plane, and the face's plane cutting the deck at the hinge
-   (see .mac-face and .mac-deck). */
-/* The lid's back: anodised black, catching light at the hinge end. It also shows as the thin rim around the bezel. */
 .mac-lid {
   position: absolute; inset: 0; transform-style: preserve-3d; transform-origin: bottom;
-  /* -90deg lies shut on the deck; open leans back 6deg, then squares up to the camera during the zoom */
   transform: rotateX(calc(-90deg + var(--open) * 96deg - var(--zoom) * 6deg));
   border-radius: calc(var(--w) * 0.024);
-  /* Grain, a broad soft reflection, then the anodised base */
   background:
     url(noise.svg) 0 0 / 150px,
     linear-gradient(100deg, transparent 22%, rgba(255, 255, 255, 0.045) 44%, transparent 68%),
     linear-gradient(#1c1c1e, #2a2a2d 55%, #4b4a4e);
-  /* Light catching the rounded edges: a rim all round, brighter along the far edge */
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07), inset 0 1.5px 0 rgba(255, 255, 255, 0.16), inset 0 0 calc(var(--w) * 0.008) rgba(0, 0, 0, 0.4);
 }
-/* The lid's far edge (the front edge when shut) and the hinge, both standing --t deep */
 .mac-lid::before, .mac-lid::after { content: ""; position: absolute; left: 0.6%; right: 0.6%; height: var(--t); }
 .mac-lid::before { top: 0; transform-origin: top; transform: rotateX(90deg); border-radius: 50%/2px; background: linear-gradient(#4a494d, #232325); }
 .mac-lid::after { bottom: 0; left: 6%; right: 6%; transform-origin: bottom; transform: rotateX(-90deg); background: #0b0b0c; }
-/* The inner face: a black glass bezel with the camera notch. From behind only the lid's back shows.
-   overflow keeps the screen's glow inside the face, so the face's layer stays clear of the edge planes. */
 .mac-face {
   position: absolute; inset: 0.4%; border-radius: calc(var(--w) * 0.021); overflow: hidden;
   backface-visibility: hidden; transform: translateZ(var(--t));
@@ -215,23 +176,18 @@ h1 { max-width: 15em; margin: 0 auto; font-size: clamp(32px, 4.6vw, 68px); line-
 .mac-screen {
   position: absolute; inset: 1.6% 1.3% 4.6%; border-radius: calc(var(--w) * 0.012) calc(var(--w) * 0.012) 2px 2px;
   background: var(--black); overflow: hidden;
+  box-shadow: 0 0 calc(var(--w) * 0.02) rgba(255, 255, 255, calc(var(--open) * 0.35));
 }
-/* The display lights white as the lid opens and glows through the zoom, dimming only once it fills
-   the viewport so the black stage can take over */
-.mac-screen { box-shadow: 0 0 calc(var(--w) * 0.02) rgba(255, 255, 255, calc(var(--open) * 0.35)); }
 .mac-screen::after {
   content: ""; position: absolute; inset: 0; opacity: calc(var(--open) * clamp(0, (1 - var(--zoom)) * 6, 1));
-  /* A faint diagonal reflection in the glass, over a display just short of full white so it can show */
   background:
     linear-gradient(118deg, transparent 28%, rgba(255, 255, 255, 0.6) 43%, transparent 58%),
     radial-gradient(120% 120% at 50% 40%, #f5f6f8 40%, #e8e9ed);
 }
-/* The same reflection carries across the black bezel and the notch while the screen is lit */
 .mac-face::after {
   content: ""; position: absolute; z-index: 2; inset: 0; opacity: calc(var(--open) * clamp(0, (1 - var(--zoom)) * 6, 1));
   background: linear-gradient(118deg, rgba(255, 255, 255, 0.1), transparent 20%, transparent 30%, rgba(255, 255, 255, 0.05) 43%, transparent 56%, transparent 82%, rgba(255, 255, 255, 0.06));
 }
-/* The light the screen throws: a halo in the room and a sheen on the keyboard */
 .hero-pin::before {
   content: ""; position: absolute; inset: 0; pointer-events: none;
   background: radial-gradient(ellipse 50% 46% at 50% 42%, rgba(255, 255, 255, 0.2), transparent 70%);
@@ -239,26 +195,20 @@ h1 { max-width: 15em; margin: 0 auto; font-size: clamp(32px, 4.6vw, 68px); line-
 }
 .mac-deck {
   position: absolute; inset: 100% 0 auto; aspect-ratio: 1.413; transform-style: preserve-3d; transform-origin: top;
-  /* The deck starts 1.2 --t in front of the hinge: the face's plane, --t in front of the lid, meets the
-     deck at most 1.11 --t out (with the lid leant back 6deg), so it never cuts the deck. The hinge hides the gap. */
   transform: translate3d(0, var(--t), calc(var(--t) * 1.2)) rotateX(90deg);
   border-radius: calc(var(--w) * 0.03);
   background:
-    /* The screen's light: bright along the hinge, falling off across the keys to the palm rest */
     radial-gradient(70% 14% at 50% 0, rgba(255, 255, 255, calc(var(--open) * 0.3)), transparent),
     radial-gradient(95% 105% at 50% 0, rgba(255, 255, 255, calc(var(--open) * 0.26)), rgba(255, 255, 255, calc(var(--open) * 0.08)) 50%, transparent),
     url(deck.svg) 0 0 / 100% 100%,
     url(noise.svg) 0 0 / 150px,
     radial-gradient(90% 70% at 30% 100%, rgba(255, 255, 255, 0.04), transparent),
     linear-gradient(#323235, #252528);
-  /* Edges: the lit back edge, the near edge, a rim, and the surface rolling away at the perimeter */
   box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, calc(var(--open) * 0.22)), inset 0 -1.5px 0 rgba(255, 255, 255, 0.14), inset 0 0 0 1px rgba(255, 255, 255, 0.06), inset 0 0 calc(var(--w) * 0.008) rgba(0, 0, 0, 0.45);
 }
-/* The body's rounded side edges: strips hinged on the deck's sides and splayed 40deg down. Any steeper and they turn edge-on to the low, centred camera */
 .mac-deck::before, .mac-deck::after { content: ""; position: absolute; top: 4.2%; bottom: 4.2%; width: calc(var(--b) * 0.6); }
 .mac-deck::before { right: 100%; border-radius: 100% 0 0 100% / 4% 0 0 7%; transform-origin: right; transform: rotateY(-40deg); background: linear-gradient(to left, #4d4c50, #2c2c2f 45%, #151517); }
 .mac-deck::after { left: 100%; border-radius: 0 100% 100% 0 / 0 4% 7% 0; transform-origin: left; transform: rotateY(40deg); background: linear-gradient(to right, #4d4c50, #2c2c2f 45%, #151517); }
-/* The body's front edge, hanging --b below the deck, with the thumb scoop and the feet */
 .mac-front {
   position: absolute; top: 100%; left: 2%; right: 2%; height: var(--b); transform-origin: top; transform: rotateX(-90deg);
   border-radius: 0 0 calc(var(--b) * 0.8) calc(var(--b) * 0.8) / 0 0 100% 100%;
@@ -270,9 +220,7 @@ h1 { max-width: 15em; margin: 0 auto; font-size: clamp(32px, 4.6vw, 68px); line-
 .mac-front::before { left: 5%; }
 .mac-front::after { right: 5%; }
 
-/* The stage: the three projects. Wide screens pin it (see the media query below) */
 .stage { color-scheme: dark; accent-color: var(--paper); }
-/* The pin carries the ground, so once the stage takes over it covers the zoomed laptop's dark display edge to edge */
 .stage-pin { max-width: 1408px; margin: 0 auto; padding: 0 24px; background: var(--ground); box-shadow: 0 0 0 100vmax var(--ground); clip-path: inset(0 -100vmax); }
 .tabs { display: none; }
 .project { padding: 96px 0; }
@@ -290,7 +238,6 @@ h2 { font-size: clamp(32px, 3.6vw, 52px); line-height: 1.05; }
 .dark .btn-solid:focus-visible { outline-color: var(--paper); }
 .note { display: inline-flex; align-items: center; gap: 8px; height: 44px; color: var(--paper-3); font-size: 15px; }
 
-/* Demos: app UI in the sans with values in mono; the ComputerCraft terminal is all mono */
 .demo { margin-top: 48px; }
 .pv {
   display: grid; gap: 16px; padding: 24px; border-radius: 12px;
@@ -301,17 +248,15 @@ h2 { font-size: clamp(32px, 3.6vw, 52px); line-height: 1.05; }
 figcaption { margin-top: 16px; font-size: 13px; color: var(--paper-3); }
 .label { font-size: 13px; color: var(--paper-3); }
 .pv-head { display: flex; justify-content: space-between; gap: 12px; padding-bottom: 16px; border-bottom: 1px solid var(--rule-dark); color: var(--paper-3); font-size: 13px; }
-.pv-foot { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; padding-top: 16px; border-top: 1px solid var(--rule-dark); }
+.pv-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; padding-top: 16px; border-top: 1px solid var(--rule-dark); }
 .figure { display: block; margin-top: 4px; white-space: nowrap; font-size: 32px; line-height: 1; color: var(--sky); }
 .dot { display: inline-block; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--steady); margin-right: 8px; }
 
 .rows { display: grid; gap: 4px; }
 .rows label { display: flex; align-items: center; height: 40px; padding: 0 12px; border-radius: 8px; background: var(--fill-dark); cursor: pointer; }
-/* Hover only where it can end: on touch screens a tapped row or segment would keep its hover colour */
 @media (hover: hover) { .rows label:hover { background: rgba(255, 255, 255, 0.1); } }
 .rows input { width: 16px; height: 16px; margin: 0 12px 0 0; }
 .rows .num { margin-left: auto; color: var(--paper-3); }
-/* input: a bare :not(:checked) would match the spans too */
 .rows label:has(input:not(:checked)) { color: var(--paper-3); }
 .rows label:has(input:not(:checked)) .dot { background: var(--paper-3); }
 
@@ -332,17 +277,14 @@ figcaption { margin-top: 16px; font-size: 13px; color: var(--paper-3); }
 .slider { grid-column: 1 / -1; }
 .slider input { display: block; width: 100%; height: 24px; margin: 0; cursor: ew-resize; }
 
-/* About: the statement on white, the links on a light panel */
 .about { padding-top: 16px; padding-bottom: 16px; padding-inline: 16px; display: grid; gap: 16px; }
 .panel { border-radius: 12px; padding: clamp(40px, 9vw, 144px) clamp(24px, 7vw, 112px); }
 .statement { max-width: 23em; font-size: clamp(26px, 3.6vw, 52px); font-weight: 300; line-height: 1.3; letter-spacing: -0.03em; }
-/* site.js wraps each word; they darken as the paragraph scrolls through */
 .statement span { color: var(--ink-dim); transition: color 400ms var(--ease); }
 .statement .lit { color: var(--ink); }
 .mist { background: var(--mist); padding-block: clamp(40px, 6vw, 96px); }
 .mist p { margin-top: 12px; max-width: 34rem; font-size: 18px; line-height: 28px; color: var(--ink-2); }
 
-/* Footer: the name at the wordmark's size */
 .footer { background: var(--ground); color: var(--paper); padding: 48px 0 24px; overflow: hidden; }
 .footer-links { display: flex; flex-wrap: wrap; gap: 8px 32px; font-size: 15px; color: var(--paper-2); }
 .footer-links a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
@@ -350,8 +292,6 @@ figcaption { margin-top: 16px; font-size: 13px; color: var(--paper-3); }
 .footer-links span { margin-left: auto; line-height: 44px; }
 .footer-name { margin-top: 32px; font-size: 18px; font-weight: 500; letter-spacing: -0.01em; }
 
-/* Pinned stage: the screen holds while the three projects swap in place. site.js sets .live on the
-   stage once it pins, .on on the current project, and .open once its text should appear. */
 @media (min-width: 1024px) and (min-height: 720px) {
   .project { display: grid; grid-template-columns: 6fr 5fr; gap: 72px; align-items: center; }
   .project-text { grid-area: 1 / 2; }
@@ -366,10 +306,7 @@ figcaption { margin-top: 16px; font-size: 13px; color: var(--paper-3); }
   .js .projects { position: relative; }
   .js .project { position: absolute; inset: 0; padding: 0; border: 0; container-type: inline-size; }
   .js .project:not(.on) { opacity: 0; visibility: hidden; }
-  /* The text column stays empty while the demo sits centred over it */
   .js .project:not(.open) .project-text { visibility: hidden; }
-  /* Semi-3D: the panel is a real, clickable element tilted in perspective, with a lit near edge.
-     It arrives centred and facing up, then slides left and turns toward its text. */
   .js .pv { box-shadow: -1px 0 0 #343946, -2px 1px 0 #2c303b, -3px 2px 0 #242832, -4px 3px 0 #1c1f28, -5px 4px 0 #14171e; }
   .js .demo { translate: calc((100cqw - 100%) / 2) 0; transform: perspective(1600px) rotateX(10deg) scale(1.04); }
   .js .open .demo { translate: 0 0; transform: perspective(1600px) rotateY(11deg) rotateX(2deg); }
@@ -377,16 +314,13 @@ figcaption { margin-top: 16px; font-size: 13px; color: var(--paper-3); }
   .js .open .actions { opacity: 1; }
 }
 
-/* Motion: hidden start states exist only when motion is welcome */
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
-  /* The laptop pins for two screens of scroll while it opens and zooms */
   .js .hero { height: 320vh; height: 320svh; }
   .js .hero-pin { position: sticky; top: 0; height: 100vh; height: 100svh; grid-template-rows: 1fr; }
   .js .hero-text { position: absolute; inset: 0 0 auto; }
   .js :is(.mac, .mac-ground) { grid-area: 1 / 1; }
 
-  /* Shimmer: text arrives as a sky to deep blue sweep and settles to its own colour */
   .js :is(.reveal, .project-text > :is(h2, p), .points li) {
     background: linear-gradient(100deg, currentColor 0 33%, var(--sky) 42%, var(--deep) 52%, transparent 62%) 100% 0 / 300% 100% no-repeat;
     -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
@@ -398,11 +332,9 @@ figcaption { margin-top: 16px; font-size: 13px; color: var(--paper-3); }
   .project-text > :nth-child(4) { --i: 3; }
 
   @media (min-width: 1024px) and (min-height: 720px) {
-    /* The stage starts one screen early, so the first demo appears where the laptop's screen was */
     .js .stage { margin-top: -100vh; margin-top: -100svh; }
     .js .stage-pin { transition: opacity 500ms var(--ease), visibility 0s; }
     .js .stage:not(.live) .stage-pin { transition-delay: 0s, 500ms; }
-    /* Projects hand over like a crossfade with depth: the outgoing one lifts away, the next rises in a beat later */
     .js .project { transition: opacity 700ms var(--ease) 200ms, translate 1100ms var(--ease) 120ms, scale 1100ms var(--ease) 120ms, visibility 0s; }
     .js .project:not(.on) { translate: 0 64px; scale: 0.97; transition: opacity 450ms ease-in, translate 700ms ease-in, scale 700ms ease-in, visibility 0s 700ms; }
     .js .project.past:not(.on) { translate: 0 -64px; }
@@ -416,7 +348,6 @@ figcaption { margin-top: 16px; font-size: 13px; color: var(--paper-3); }
   .bar i, .statement span { transition: none; }
 }
 
-/* Touch: every control is at least 44px to tap. Mouse layouts keep the tighter demo sizes. */
 @media (pointer: coarse) {
   .nav a:not(.btn, .wordmark) { min-width: 44px; justify-content: center; }
   .rows label { height: 44px; }
@@ -425,7 +356,6 @@ figcaption { margin-top: 16px; font-size: 13px; color: var(--paper-3); }
   .slider input { height: 44px; }
 }
 
-/* Small screens */
 @media (max-width: 720px) {
   .nav { height: 56px; border-radius: 28px; }
   .nav-bar { gap: 12px; padding-left: 20px; }
@@ -440,4 +370,8 @@ figcaption { margin-top: 16px; font-size: 13px; color: var(--paper-3); }
 @media (max-width: 420px) {
   .pv { padding: 16px; }
   .figure { font-size: 24px; }
+  .nav-bar { gap: 8px; padding-left: 16px; }
+  .nav-links { gap: 8px; }
+  .nav .btn { padding: 0 12px; }
+  .nav .btn .icon { display: none; }
 }

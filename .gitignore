@@ -1,3 +1,7 @@
 .impeccable/
 .vercel
 .env*
+
+node_modules/
+test-results/
+playwright-report/

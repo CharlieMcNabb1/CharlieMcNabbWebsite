@@ -1,5 +1,4 @@
-// Letter Glitch background, ported from React Bits (https://reactbits.dev, Background Studio, "letter-glitch").
-// The WebGL code is the component's own; only the React wrapper is replaced by letterGlitch(container, options).
+// Source: https://reactbits.dev
 (() => {
 const DEFAULT_CHARACTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ!@#$&*()-_+=/[]{};:<>.,0123456789';
 const DEFAULT_FONT = "ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace";
@@ -200,7 +199,6 @@ function letterGlitch(container, {
     dpr
   } };
 
-  // The component's effect body, kept nested so its own `density` shadows the option as before
   return (() => {
   const gl = canvas?.getContext('webgl2', {
     alpha: true,
@@ -920,7 +918,6 @@ function letterGlitch(container, {
   })();
 }
 
-// The hero's background: the Background Studio link's colours, white and cyan
 const bg = document.querySelector('.hero-bg');
 if (bg) letterGlitch(bg, { glitchColors: ['#ffffff', '#50d5eb'] });
 })();

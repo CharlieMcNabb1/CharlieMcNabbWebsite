@@ -294,7 +294,7 @@ h1 and h2 share weight 300, negative tracking and balanced wrapping. Paragraphs 
 The page reads top to bottom: nav band, hero, stage, About, footer.
 
 - **Wrap:** content capped at 1408px with 24px gutters (nav, stage, About, footer).
-- **Nav:** a React Bits GlassSurface pill floating 16px from the top of the hero, `min(1360px, 100% - 32px)` wide, 60px tall with a 30px radius (56px and 28px under 720px). The letter field behind it bends through its edges (an SVG backdrop filter in Chromium; Safari and Firefox get the component's frosted fallback). Wordmark, section links (hidden under 720px), then LinkedIn and a solid GitHub button rounded to 22px so it sits concentric. It scrolls away with the page.
+- **Nav:** a React Bits GlassSurface pill floating 16px from the top of the hero, `min(1360px, 100% - 32px)` wide, 60px tall with a 30px radius (56px and 28px under 720px). The letter field behind it bends through its edges (an SVG backdrop filter in Chromium; Safari and Firefox get the component's frosted fallback). Wordmark, section links (hidden under 720px), then LinkedIn and a solid GitHub button rounded to 22px so it sits concentric. It scrolls away with the page. Under 420px the bar's gaps drop to 8px, its left padding to 16px and the GitHub button loses its arrow and narrows to 12px padding, so the bar fits a 320px screen. The glass filter in index.html is the component's distortionScale -180 with red, green and blue offsets 0, 10 and 20, blurred by displace 0.5.
 - **Hero:** with motion and JavaScript, 320svh tall with a 100svh sticky frame (vh where svh is unsupported). svh, the viewport with the mobile browser bars showing, keeps the frame fully visible and steady as the bars hide; site.js measures progress against the frame's own height, not `innerHeight`, for the same reason. Over the first half of its scroll the lid opens (eased with a cubic out); over the second half the laptop scales about the display's centre until the display covers the viewport by 10% and squares up to the camera. The headline overlays the scene and fades out over the first 12%. At rest (no motion or no JavaScript) the hero is one screen tall with the headline above an open laptop.
 - **Laptop size:** `min(84vw, 80svh, 880px)` wide (80vh without svh support), lid aspect 1.545, with room below for the deck.
 - **Stage:** below the pin breakpoint the three projects stack with 96px padding (72px under 720px), hairlines between them and the demo 48px under the text.
@@ -357,7 +357,7 @@ The About paragraph's words light from Ink Dim to Ink as it scrolls from 85% to 
 A working sample of the app's interface inside a `figure`.
 - **Body:** Surface Dark, 12px corners, Rule Dark border, 24px padding (16px under 420px), 16px gap, 14px text with tabular numerals.
 - **Head band:** app name and context in 13px Paper 3 over a hairline.
-- **Foot band:** a hairline above, the labelled key figure left, a status or action right.
+- **Foot band:** a hairline above, the labelled key figure left, a status or action right. It wraps, so on narrow screens the action drops below the figure.
 - **Key figure:** 13px label over a 32px mono value in sky blue.
 - **Caption:** 13px Paper 3 below the panel, beginning "Fig. n · Illustration with sample values", then what to operate.
 
@@ -379,6 +379,11 @@ Under `prefers-reduced-motion: reduce`: the hero is not pinned and the laptop re
 
 ### Named Rules
 **The Motion-Only Hidden State Rule.** A hidden or transparent start state exists only when motion is welcome. Without motion, every piece of content is visible from the start.
+
+## Known limits
+
+- **Deep links while pinned:** opening the page at `#screenlink` (or any project hash) on a pinned screen lands on the first project. Handle the hash on load in site.js if deep links matter.
+- **Glass outside Chromium:** glass.js ports only the GlassSurface SVG renderer, not its WebGL renderer or `shape` option, so Safari and Firefox get the frosted fallback. Port the WebGL path if they need refraction.
 
 ## Do's and Don'ts
 

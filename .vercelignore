@@ -1,3 +1,12 @@
 .claude
 .impeccable
 *.md
+package.json
+package-lock.json
+node_modules
+tests
+.github
+*.config.js
+.stylelintrc.json
+test-results
+playwright-report

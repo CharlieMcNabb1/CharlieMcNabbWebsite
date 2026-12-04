@@ -1,0 +1,13 @@
+{
+  "extends": "stylelint-config-recommended",
+  "ignoreDisables": true,
+  "rules": {
+    "comment-pattern": [
+      "^Source: https://\\S+$",
+      {
+        "message": "Comments are banned. Fix the cause, or turn the rule into a lint rule or a test, or write the why in DESIGN.md. Only a \"Source: https://...\" attribution comment is allowed."
+      }
+    ],
+    "no-descending-specificity": null
+  }
+}
